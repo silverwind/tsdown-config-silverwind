@@ -57,7 +57,7 @@ export function base({url, entry, report, loader, outputOptions, deps, checks, d
     fixedExtension: false,
     failOnWarn: true,
     suppressWarnings: /^TypeScript Go is experimental/, // rolldown-plugin-dts warns on every tsgo build
-    checks: {pluginTimings: false, moduleLevelDirective: false, ...checks}, // "use client" in deps, https://github.com/rolldown/rolldown/issues/7809
+    checks: {bundlerTimings: false, moduleLevelDirective: false, ...checks}, // "use client" in deps, https://github.com/rolldown/rolldown/issues/7809
     globImport: false,
     dts: dts !== false && {
       generator: dtsGenerator(url), // tsc needs TypeScript 6 or below, tsgo 7.1 or above, oxc needs isolatedDeclarations-compatible code

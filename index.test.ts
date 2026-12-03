@@ -10,7 +10,7 @@ const url = import.meta.url;
 const urlWithoutTypescript = pathToFileURL("/without-typescript/index.ts").href;
 
 test("nodeLib", async () => {
-  expect(nodeLib({url})).toMatchObject({platform: "node", checks: {pluginTimings: false, moduleLevelDirective: false}});
+  expect(nodeLib({url})).toMatchObject({platform: "node", checks: {bundlerTimings: false, moduleLevelDirective: false}});
   expect(nodeLib({url, dts: false}).dts).toBe(false);
   expect(nodeLib({url: urlWithoutTypescript, dts: {dtsOnly: true}}).dts).toEqual({generator: "oxc", emitJs: false, dtsOnly: true});
   expect(nodeLib({url: urlWithoutTypescript}).dts).toEqual({generator: "oxc", emitJs: false});

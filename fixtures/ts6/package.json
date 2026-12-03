@@ -2,7 +2,7 @@
   "name": "ts6",
   "private": true,
   "devDependencies": {
-    "tsdown": "0.23.7",
+    "tsdown": "0.23.8",
     "typescript": "6.0.3"
   }
 }
