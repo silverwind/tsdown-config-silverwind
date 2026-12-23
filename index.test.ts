@@ -12,8 +12,8 @@ const urlWithoutTypescript = pathToFileURL("/without-typescript/index.ts").href;
 test("nodeLib", async () => {
   expect(nodeLib({url})).toMatchObject({platform: "node", checks: {bundlerTimings: false, moduleLevelDirective: false}});
   expect(nodeLib({url, dts: false}).dts).toBe(false);
-  expect(nodeLib({url: urlWithoutTypescript, dts: {dtsOnly: true}}).dts).toEqual({generator: "oxc", emitJs: false, dtsOnly: true});
-  expect(nodeLib({url: urlWithoutTypescript}).dts).toEqual({generator: "oxc", emitJs: false});
+  expect(nodeLib({url: urlWithoutTypescript, dts: {dtsOnly: true}}).dts).toEqual({generator: "oxc", dtsOnly: true});
+  expect(nodeLib({url: urlWithoutTypescript}).dts).toEqual({generator: "oxc"});
   expect(nodeLib({url, report: "ci-only"}).report).toBe("ci-only");
   const {outputOptions} = nodeLib({url, outputOptions: options => ({...options, banner: "x"})});
   expect(typeof outputOptions === "function" && await outputOptions({}, "es", {cjsDts: false})).toEqual({
@@ -26,7 +26,7 @@ test("nodeLib", async () => {
   }
 });
 
-test("builds declarations on TypeScript 6, 7.0 and 7.1, keeping untyped dependencies external", async () => {
+test("builds declarations on TypeScript 6, 7.0 and 7.1", async () => {
   const outDir = await mkdtemp(join(tmpdir(), "tsdown-config-silverwind-"));
   try {
     for (const [fixture, generator] of [["ts6", "tsc"], ["ts7", "oxc"], ["ts71", "tsgo"]]) {
@@ -36,6 +36,7 @@ test("builds declarations on TypeScript 6, 7.0 and 7.1, keeping untyped dependen
         entry: "index.ts",
         cwd: fileURLToPath(new URL("fixtures/", import.meta.url)),
         outDir: join(outDir, fixture),
+        deps: {dts: {neverBundle: ["pluralize"]}},
         logLevel: "silent",
       });
       expect(config.dts).toMatchObject({generator});

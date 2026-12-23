@@ -56,12 +56,10 @@ export function base({url, entry, report, loader, outputOptions, deps, checks, d
     outputOptions: mergeOutputOptions({comments: {legal: false}}, outputOptions),
     fixedExtension: false,
     failOnWarn: true,
-    suppressWarnings: /^TypeScript Go is experimental/, // rolldown-plugin-dts warns on every tsgo build
     checks: {bundlerTimings: false, moduleLevelDirective: false, ...checks}, // "use client" in deps, https://github.com/rolldown/rolldown/issues/7809
     globImport: false,
     dts: dts !== false && {
       generator: dtsGenerator(url), // tsc needs TypeScript 6 or below, tsgo 7.1 or above, oxc needs isolatedDeclarations-compatible code
-      emitJs: false, // allowJs makes untyped node_modules JS unloadable, https://github.com/sxzz/rolldown-plugin-dts/issues/348
       ...(isObject(dts) && dts),
     },
     deps: {onlyBundle: false, ...deps}, // suppress hint about unintended bundling of dependencies
