@@ -60,7 +60,7 @@ export function base({url, entry, report, loader, outputOptions, deps, checks, d
     globImport: false,
     dts: dts !== false && {
       generator: dtsGenerator(url), // tsc needs TypeScript 6 or below, tsgo 7.1 or above, oxc needs isolatedDeclarations-compatible code
-      ...(isObject(dts) && dts),
+      ...(isObject(dts) ? dts : {enabled: dts}),
     },
     deps: {onlyBundle: false, ...deps}, // suppress hint about unintended bundling of dependencies
     ...other,
@@ -72,7 +72,7 @@ export function nodeLib({url, entry, outputOptions, ...other}: CustomConfig): Us
     entry,
     platform: "node",
     minify: false,
-    outputOptions: mergeOutputOptions(isSingleEntry(entry) ? {codeSplitting: false} : {}, outputOptions),
+    outputOptions: mergeOutputOptions(isSingleEntry(entry) && !other.unbundle ? {codeSplitting: false} : {}, outputOptions),
     url,
     ...other,
   });

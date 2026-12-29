@@ -14,6 +14,8 @@ test("nodeLib", async () => {
   expect(nodeLib({url, dts: false}).dts).toBe(false);
   expect(nodeLib({url: urlWithoutTypescript, dts: {dtsOnly: true}}).dts).toEqual({generator: "oxc", dtsOnly: true});
   expect(nodeLib({url: urlWithoutTypescript}).dts).toEqual({generator: "oxc"});
+  expect(nodeLib({url: urlWithoutTypescript, dts: "ci-only"}).dts).toEqual({generator: "oxc", enabled: "ci-only"});
+  expect(nodeLib({url, unbundle: true}).outputOptions).not.toHaveProperty("codeSplitting");
   expect(nodeLib({url, report: "ci-only"}).report).toBe("ci-only");
   const {outputOptions} = nodeLib({url, outputOptions: options => ({...options, banner: "x"})});
   expect(typeof outputOptions === "function" && await outputOptions({}, "es", {cjsDts: false, config: {} as tsdown.ResolvedConfig})).toEqual({
