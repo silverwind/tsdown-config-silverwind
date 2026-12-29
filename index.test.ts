@@ -16,7 +16,7 @@ test("nodeLib", async () => {
   expect(nodeLib({url: urlWithoutTypescript}).dts).toEqual({generator: "oxc"});
   expect(nodeLib({url, report: "ci-only"}).report).toBe("ci-only");
   const {outputOptions} = nodeLib({url, outputOptions: options => ({...options, banner: "x"})});
-  expect(typeof outputOptions === "function" && await outputOptions({}, "es", {cjsDts: false})).toEqual({
+  expect(typeof outputOptions === "function" && await outputOptions({}, "es", {cjsDts: false, config: {} as tsdown.ResolvedConfig})).toEqual({
     comments: {legal: false},
     codeSplitting: false,
     banner: "x",
